@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #f9fafb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Override CopilotKit chat styles for dark theme */
+.copilot-chat-custom {
+  --copilot-kit-primary-color: #6366f1;
+  --copilot-kit-contrast-color: #ffffff;
+  --copilot-kit-background-color: #030712;
+  --copilot-kit-secondary-background-color: #111827;
+  --copilot-kit-separator-color: #1f2937;
+  --copilot-kit-muted-color: #6b7280;
+}
+
+/* Ensure chat fills container height */
+.copilot-chat-custom > div {
+  height: 100%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
