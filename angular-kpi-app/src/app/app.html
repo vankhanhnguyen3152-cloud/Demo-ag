@@ -1,0 +1,114 @@
+<nz-layout class="app-layout">
+  <!-- Sidebar -->
+  <nz-sider nzCollapsible nzWidth="220" nzTheme="dark">
+    <div class="app-logo">
+      <span class="logo-icon">&#10003;</span>
+      <span class="logo-text">TodoKPI</span>
+    </div>
+    <ul nz-menu nzTheme="dark" nzMode="inline">
+      <li nz-submenu nzOpen nzTitle="Dashboard" nzIcon="dashboard">
+        <ul>
+          <li nz-menu-item nzSelected>
+            <span nz-icon nzType="bar-chart"></span>
+            KPI Overview
+          </li>
+          <li nz-menu-item>
+            <span nz-icon nzType="unordered-list"></span>
+            Todo List
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nz-sider>
+
+  <nz-layout>
+    <!-- Header -->
+    <nz-header class="app-header">
+      <nz-breadcrumb>
+        <nz-breadcrumb-item>Home</nz-breadcrumb-item>
+        <nz-breadcrumb-item>Dashboard</nz-breadcrumb-item>
+        <nz-breadcrumb-item>KPI Overview</nz-breadcrumb-item>
+      </nz-breadcrumb>
+      <h2 nz-typography class="page-title">Todo Tasks KPI Dashboard</h2>
+    </nz-header>
+
+    <!-- Content -->
+    <nz-content class="app-content">
+      <div class="content-inner">
+
+        <!-- A2UI Surface renders KPI cards from JSON config -->
+        @if (kpiService.surface()) {
+          <a2ui-surface
+            [surfaceId]="kpiService.surfaceId"
+            [surface]="kpiService.surface()!"
+          />
+        }
+
+        <!-- Todo List Table -->
+        <div class="todo-table-section">
+          <h3 nz-typography>
+            Task List
+            <nz-badge
+              [nzCount]="kpiService.pendingCount()"
+              [nzStyle]="{ backgroundColor: '#ff4d4f' }"
+              style="margin-left: 8px"
+            ></nz-badge>
+          </h3>
+
+          <nz-table
+            #todoTable
+            [nzData]="kpiService.todos()"
+            [nzPageSize]="10"
+            [nzShowSizeChanger]="true"
+            nzTableLayout="fixed"
+          >
+            <thead>
+              <tr>
+                <th nzWidth="60px">Status</th>
+                <th>Task</th>
+                <th nzWidth="120px" nzAlign="center">State</th>
+                <th nzWidth="100px" nzAlign="center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (todo of todoTable.data; track todo.id) {
+                <tr [class.done-row]="todo.done">
+                  <td nzAlign="center">
+                    <span nz-icon
+                      [nzType]="todo.done ? 'check-circle' : 'clock-circle'"
+                      [style.color]="todo.done ? '#52c41a' : '#faad14'"
+                      nzTheme="fill"
+                    ></span>
+                  </td>
+                  <td>
+                    <span [class.done-task]="todo.done">{{ todo.title }}</span>
+                  </td>
+                  <td nzAlign="center">
+                    <nz-tag [nzColor]="todo.done ? 'success' : 'warning'">
+                      {{ todo.done ? 'Done' : 'Pending' }}
+                    </nz-tag>
+                  </td>
+                  <td nzAlign="center">
+                    <button
+                      nz-button
+                      [nzType]="todo.done ? 'default' : 'primary'"
+                      nzSize="small"
+                      (click)="kpiService.toggleTodo(todo.id)"
+                    >
+                      {{ todo.done ? 'Undo' : 'Complete' }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </nz-table>
+        </div>
+
+      </div>
+    </nz-content>
+
+    <nz-footer class="app-footer">
+      TodoKPI Dashboard &mdash; Built with Angular + A2UI + ng-zorro
+    </nz-footer>
+  </nz-layout>
+</nz-layout>

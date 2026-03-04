@@ -1,0 +1,126 @@
+{
+  "title": "Todo KPI Dashboard",
+  "description": "Tracks completed vs pending todo tasks",
+  "surfaceId": "todo-kpi-surface",
+  "messages": [
+    {
+      "beginRendering": {
+        "surfaceId": "todo-kpi-surface",
+        "root": "root-column",
+        "styles": {
+          "primaryColor": "#1677ff"
+        }
+      }
+    },
+    {
+      "surfaceUpdate": {
+        "surfaceId": "todo-kpi-surface",
+        "components": [
+          {
+            "id": "root-column",
+            "component": {
+              "Column": {
+                "children": ["kpi-card-todo", "detail-list"]
+              }
+            }
+          },
+          {
+            "id": "kpi-card-todo",
+            "component": {
+              "KpiCard": {
+                "title": "Todo Tasks",
+                "subtitle": "Progress Overview",
+                "doneCount": 14,
+                "totalCount": 20,
+                "doneLabel": "Completed",
+                "pendingLabel": "Pending",
+                "color": "#52c41a",
+                "pendingColor": "#ff4d4f"
+              }
+            }
+          },
+          {
+            "id": "detail-list",
+            "component": {
+              "Column": {
+                "children": ["header-text", "stats-row"]
+              }
+            }
+          },
+          {
+            "id": "header-text",
+            "component": {
+              "Text": {
+                "text": { "literalString": "Task Statistics" },
+                "usageHint": "h3"
+              }
+            }
+          },
+          {
+            "id": "stats-row",
+            "component": {
+              "Row": {
+                "children": ["done-stat", "pending-stat", "total-stat"]
+              }
+            }
+          },
+          {
+            "id": "done-stat",
+            "weight": 1,
+            "component": {
+              "KpiStat": {
+                "label": "Done",
+                "value": 14,
+                "color": "#52c41a"
+              }
+            }
+          },
+          {
+            "id": "pending-stat",
+            "weight": 1,
+            "component": {
+              "KpiStat": {
+                "label": "Pending",
+                "value": 6,
+                "color": "#ff4d4f"
+              }
+            }
+          },
+          {
+            "id": "total-stat",
+            "weight": 1,
+            "component": {
+              "KpiStat": {
+                "label": "Total",
+                "value": 20,
+                "color": "#1677ff"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "todos": [
+    { "id": 1, "title": "Set up project structure", "done": true },
+    { "id": 2, "title": "Install Angular dependencies", "done": true },
+    { "id": 3, "title": "Configure ng-zorro theme", "done": true },
+    { "id": 4, "title": "Create KPI card component", "done": true },
+    { "id": 5, "title": "Implement A2UI integration", "done": true },
+    { "id": 6, "title": "Write unit tests", "done": false },
+    { "id": 7, "title": "Add animations", "done": false },
+    { "id": 8, "title": "Set up CI/CD pipeline", "done": false },
+    { "id": 9, "title": "Write documentation", "done": false },
+    { "id": 10, "title": "Code review and refactor", "done": false },
+    { "id": 11, "title": "Design mockups review", "done": true },
+    { "id": 12, "title": "API integration layer", "done": true },
+    { "id": 13, "title": "State management setup", "done": true },
+    { "id": 14, "title": "Responsive layout", "done": true },
+    { "id": 15, "title": "Dark mode support", "done": false },
+    { "id": 16, "title": "Accessibility audit", "done": true },
+    { "id": 17, "title": "Performance optimization", "done": true },
+    { "id": 18, "title": "Error handling", "done": true },
+    { "id": 19, "title": "Deploy to staging", "done": true },
+    { "id": 20, "title": "User acceptance testing", "done": false }
+  ]
+}
